@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Zethican d12 RPG - Complete tabletop RPG system with dungeon crawler">
+    <title>Zeth d12 RPG</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🎲 Zeth d12 RPG</h1>
+            <div class="header-actions">
+                <button id="install-btn" class="btn-install" style="display:none;">Install App</button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-view="character">Character</button>
+            <button class="tab" data-view="dungeon">Dungeon</button>
+            <button class="tab" data-view="dice">Dice</button>
+            <button class="tab" data-view="reference">Reference</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Character View -->
+            <section id="character-view" class="view active">
+                <div id="character-creation" class="card">
+                    <h2>Create Character</h2>
+                    <div class="form-group">
+                        <label>Character Name</label>
+                        <input type="text" id="char-name" placeholder="Enter name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Starting Package</label>
+                        <select id="char-package">
+                            <option value="">Choose package...</option>
+                        </select>
+                    </div>
+
+                    <div class="attributes-grid">
+                        <h3>Attributes (Assign: -2, -1, 0, +1, +2, +4)</h3>
+                        <div class="attribute-inputs"></div>
+                    </div>
+
+                    <div class="skills-grid">
+                        <h3>Skills (Choose 3 to start)</h3>
+                        <div class="skill-checkboxes"></div>
+                    </div>
+
+                    <button id="create-character-btn" class="btn-primary">Create Character</button>
+                </div>
+
+                <div id="character-sheet" class="card" style="display:none;">
+                    <div class="sheet-header">
+                        <h2 id="sheet-name">Character</h2>
+                        <button id="new-char-btn" class="btn-secondary">New Character</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <label>HP</label>
+                            <div class="hp-display">
+                                <input type="number" id="current-hp" class="stat-input">
+                                <span>/</span>
+                                <span id="max-hp">10</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <label>Will</label>
+                            <span id="will-value" class="stat-value">10</span>
+                        </div>
+                        <div class="stat-box">
+                            <label>Exhaustion</label>
+                            <input type="number" id="exhaustion" class="stat-input" min="0" max="6" value="0">
+                        </div>
+                    </div>
+
+                    <div class="attributes-display">
+                        <h3>Attributes</h3>
+                        <div id="attrs-display" class="attrs-grid"></div>
+                    </div>
+
+                    <div class="skills-display">
+                        <h3>Skills</h3>
+                        <div id="skills-display" class="skills-list"></div>
+                    </div>
+
+                    <div class="inventory-section">
+                        <h3>Inventory (Slots: <span id="slots-used">0</span>/10)</h3>
+                        <div class="inventory-controls">
+                            <input type="text" id="add-item-name" placeholder="Item name">
+                            <input type="number" id="add-item-slots" placeholder="Slots" min="0" max="10" value="1">
+                            <button id="add-item-btn" class="btn-secondary">Add</button>
+                        </div>
+                        <ul id="inventory-list" class="inventory-grid"></ul>
+                    </div>
+
+                    <div class="relics-section">
+                        <h3>Attuned Relics (<span id="attunement-used">0</span>/2)</h3>
+                        <div class="relics-controls">
+                            <select id="relic-select">
+                                <option value="">Choose relic...</option>
+                            </select>
+                            <button id="attune-relic-btn" class="btn-secondary">Attune</button>
+                        </div>
+                        <div id="attuned-relics" class="relics-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dungeon Crawler View -->
+            <section id="dungeon-view" class="view">
+                <div class="dungeon-header card">
+                    <h2>The Sunken Vaults</h2>
+                    <p class="dungeon-description">Ancient treasury flooded and forgotten. Goblins scavenge above, undead stir below.</p>
+                    <div class="dungeon-stats">
+                        <div class="stat-box">
+                            <label>Turn</label>
+                            <span id="turn-counter">1</span>
+                        </div>
+                        <div class="stat-box">
+                            <label>Rooms Explored</label>
+                            <span id="rooms-explored">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <label>Torch Remaining</label>
+                            <span id="torch-turns">6</span>
+                        </div>
+                    </div>
+                    <button id="advance-turn-btn" class="btn-primary">Advance Turn</button>
+                </div>
+
+                <div class="current-room card">
+                    <h3>Current Room</h3>
+                    <div id="room-display">
+                        <p class="room-description">You stand at the entrance. Stone steps descend into darkness.</p>
+                        <div class="room-actions">
+                            <button class="btn-secondary generate-room-btn">Enter Next Room</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="encounter-tracker card" id="encounter-section" style="display:none;">
+                    <h3>Combat Encounter</h3>
+                    <div id="encounter-display"></div>
+                    <button id="end-combat-btn" class="btn-secondary">End Combat</button>
+                </div>
+
+                <div class="dungeon-log card">
+                    <h3>Delve Log</h3>
+                    <ul id="dungeon-log-list"></ul>
+                </div>
+            </section>
+
+            <!-- Dice Roller View -->
+            <section id="dice-view" class="view">
+                <div class="dice-roller card">
+                    <h2>Dice Roller</h2>
+                    
+                    <div class="roll-config">
+                        <div class="form-group">
+                            <label>Modifier</label>
+                            <input type="number" id="roll-modifier" value="0" min="-10" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="roll-edge">
+                                Edge (2d12, take highest)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="roll-btn" class="btn-primary btn-large">Roll d12</button>
+
+                    <div id="roll-result" class="roll-result"></div>
+
+                    <div class="roll-history">
+                        <h3>Roll History</h3>
+                        <ul id="roll-history-list"></ul>
+                    </div>
+                </div>
+
+                <div class="quick-rolls card">
+                    <h3>Quick Rolls</h3>
+                    <div class="quick-roll-grid">
+                        <button class="btn-secondary" data-roll="damage" data-die="4">d4 Damage</button>
+                        <button class="btn-secondary" data-roll="damage" data-die="6">d6 Damage</button>
+                        <button class="btn-secondary" data-roll="damage" data-die="8">d8 Damage</button>
+                        <button class="btn-secondary" data-roll="damage" data-die="10">d10 Damage</button>
+                        <button class="btn-secondary" data-roll="damage" data-die="12">d12 Damage</button>
+                        <button class="btn-secondary" data-roll="reaction">Reaction</button>
+                        <button class="btn-secondary" data-roll="oracle">Yes/No Oracle</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reference View -->
+            <section id="reference-view" class="view">
+                <div class="reference-card card">
+                    <h2>Core Mechanics</h2>
+                    <div class="reference-section">
+                        <h3>Target Numbers</h3>
+                        <ul>
+                            <li><strong>5</strong> - Easy task</li>
+                            <li><strong>8</strong> - Moderate challenge</li>
+                            <li><strong>11</strong> - Difficult task</li>
+                        </ul>
+                    </div>
+
+                    <div class="reference-section">
+                        <h3>Success Degrees</h3>
+                        <ul>
+                            <li><strong>Fail</strong> - Below TN</li>
+                            <li><strong>Mixed</strong> - Meet TN with complications</li>
+                            <li><strong>Success</strong> - Clean success</li>
+                            <li><strong>Strong</strong> - Natural 12 or exceptional result</li>
+                        </ul>
+                    </div>
+
+                    <div class="reference-section">
+                        <h3>Distance Bands</h3>
+                        <ul>
+                            <li><strong>Close</strong> - Melee range, engaged</li>
+                            <li><strong>Near</strong> - ~30ft, bow range, 1 move action</li>
+                            <li><strong>Far</strong> - ~100ft+, multiple moves</li>
+                        </ul>
+                    </div>
+
+                    <div class="reference-section">
+                        <h3>Combat Actions</h3>
+                        <ul>
+                            <li><strong>Major Action</strong> - Attack, use item, cast spell</li>
+                            <li><strong>Minor Action</strong> - Move, draw weapon, aid ally</li>
+                            <li><strong>Free Action</strong> - Speak, drop item</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reference-card card">
+                    <h2>Equipment</h2>
+                    <div id="equipment-reference"></div>
+                </div>
+
+                <div class="reference-card card">
+                    <h2>Relics</h2>
+                    <div id="relics-reference"></div>
+                </div>
+
+                <div class="reference-card card">
+                    <h2>Creatures</h2>
+                    <div id="creatures-reference"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/game-data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registered', reg))
+                .catch(err => console.error('Service Worker registration failed', err));
+        }
+    </script>
+</body>
+</html>

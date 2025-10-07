@@ -1,0 +1,757 @@
+{
+  "game": {
+    "id": "zeth-d12",
+    "title": "Zethican d12 Framework",
+    "version": "1.0",
+    "license": "CC-BY-NC",
+    "notes": "Complete RPG system with dungeon crawler. OSR-flavored, d12-based resolution."
+  },
+  "core": {
+    "die": "d12",
+    "resolution": {
+      "mode": "target_number",
+      "target_numbers": [5, 8, 11],
+      "modifiers": {
+        "sources": ["attribute", "skill", "gear", "situational"],
+        "cap": 4
+      },
+      "edge": {
+        "type": "2d12_high",
+        "stacking": "bounded",
+        "max_sources": 2
+      },
+      "critical": {
+        "success": {
+          "range": "12 natural",
+          "effect": "+1 degree or extra effect"
+        },
+        "failure": {
+          "range": "1 natural",
+          "effect": "complication or setback"
+        }
+      },
+      "degrees": ["Fail", "Mixed", "Success", "Strong"]
+    }
+  },
+  "character": {
+    "attributes": [
+      {
+        "key": "MGT",
+        "label": "Might",
+        "scale": "-2 to +4",
+        "notes": "Physical power and endurance"
+      },
+      {
+        "key": "AGI",
+        "label": "Agility",
+        "scale": "-2 to +4",
+        "notes": "Speed, reflexes, coordination"
+      },
+      {
+        "key": "WIT",
+        "label": "Wits",
+        "scale": "-2 to +4",
+        "notes": "Cunning, perception, knowledge"
+      },
+      {
+        "key": "SPI",
+        "label": "Spirit",
+        "scale": "-2 to +4",
+        "notes": "Willpower, presence, mystical attunement"
+      }
+    ],
+    "derived": [
+      {
+        "key": "HP",
+        "formula": "10 + MGT",
+        "notes": "Hit Points - physical resilience"
+      },
+      {
+        "key": "Will",
+        "formula": "10 + SPI",
+        "notes": "Used for morale, resist magic"
+      },
+      {
+        "key": "Exhaustion",
+        "formula": "0 (track as penalty)",
+        "notes": "Each level: -1 to all checks; at 6: incapacitated"
+      }
+    ],
+    "skills": [
+      {
+        "key": "Survival",
+        "linked_attribute": "WIT",
+        "ranks_max": 3,
+        "notes": "Track, forage, navigate wilderness"
+      },
+      {
+        "key": "Stealth",
+        "linked_attribute": "AGI",
+        "ranks_max": 3,
+        "notes": "Hide, move silently, ambush"
+      },
+      {
+        "key": "Athletics",
+        "linked_attribute": "MGT",
+        "ranks_max": 3,
+        "notes": "Climb, swim, force doors, leap"
+      },
+      {
+        "key": "Awareness",
+        "linked_attribute": "WIT",
+        "ranks_max": 3,
+        "notes": "Spot danger, search, notice details"
+      },
+      {
+        "key": "Influence",
+        "linked_attribute": "SPI",
+        "ranks_max": 3,
+        "notes": "Persuade, intimidate, barter, lead"
+      },
+      {
+        "key": "Arcana",
+        "linked_attribute": "SPI",
+        "ranks_max": 3,
+        "notes": "Identify relics, magic lore, rituals"
+      },
+      {
+        "key": "Craft",
+        "linked_attribute": "WIT",
+        "ranks_max": 3,
+        "notes": "Repair gear, improvise tools, appraise"
+      }
+    ],
+    "talents": [
+      {
+        "key": "Iron Constitution",
+        "prereq": "MGT +2",
+        "effect": "+3 max HP"
+      },
+      {
+        "key": "Quick Reflexes",
+        "prereq": "AGI +2",
+        "effect": "Always act first in surprise rounds"
+      },
+      {
+        "key": "Keen Eye",
+        "prereq": "WIT +2",
+        "effect": "Edge on Awareness checks"
+      },
+      {
+        "key": "Relic Savant",
+        "prereq": "SPI +2",
+        "effect": "+1 attunement slot"
+      },
+      {
+        "key": "Combat Veteran",
+        "prereq": "Any +3",
+        "effect": "Reroll 1s on damage dice"
+      }
+    ],
+    "creation": {
+      "points": 6,
+      "distribution": "Array method: assign [-2, -1, 0, +1, +2, +4] OR point-buy (6 points, -2 to +4 range)",
+      "attribute_min": -2,
+      "attribute_max": 4,
+      "starting_hp_min": 8,
+      "starting_skills": 3,
+      "starting_gear_silver": 50,
+      "packages": [
+        {
+          "key": "Wanderer",
+          "skills": ["Survival", "Awareness"],
+          "gear": ["bedroll", "rations", "rations", "rations", "rations", "rations"],
+          "silver": 20,
+          "notes": "Explorer and guide"
+        },
+        {
+          "key": "Sellsword",
+          "skills": ["Athletics", "Stealth"],
+          "gear": ["shortsword", "leather_armor"],
+          "silver": 10,
+          "notes": "Mercenary warrior"
+        },
+        {
+          "key": "Mystic",
+          "skills": ["Arcana", "Influence"],
+          "gear": ["dagger", "torch", "torch", "torch"],
+          "silver": 30,
+          "notes": "Relic seeker"
+        },
+        {
+          "key": "Scoundrel",
+          "skills": ["Stealth", "Craft"],
+          "gear": ["dagger", "rope", "lockpicks"],
+          "silver": 25,
+          "notes": "Thief and trickster"
+        }
+      ]
+    },
+    "advancement": {
+      "mode": "milestone",
+      "triggers": [
+        "complete delve",
+        "recover relic",
+        "survive 3 sessions",
+        "achieve major goal"
+      ],
+      "rewards": [
+        "+1 attribute (max +4)",
+        "+1 skill rank",
+        "new talent",
+        "+1 attunement slot"
+      ]
+    }
+  },
+  "inventory": {
+    "quick_slots": 2,
+    "backpack_slots": 8,
+    "worn_slots": 2,
+    "total_slots": 10,
+    "stacking": "coins/gems bundle 100:1 slot; arrows 20:1 slot; rations stack 5:1",
+    "notes": "Quick slots for instant access; worn armor/shield don't count vs backpack"
+  },
+  "positioning": {
+    "time_scales": ["round", "turn", "watch", "day"],
+    "distance_bands": ["close", "near", "far"],
+    "distance_definitions": {
+      "close": "Melee range, engaged in combat",
+      "near": "~30ft, bow/thrown range, 1 move action",
+      "far": "~100ft+, requires multiple moves or out of range"
+    },
+    "statuses": [
+      {
+        "key": "Exhausted",
+        "effect": "-1 to checks per level; edge disabled at level 3+"
+      },
+      {
+        "key": "Bleeding",
+        "effect": "1 damage/round until treated"
+      },
+      {
+        "key": "Stunned",
+        "effect": "Lose next turn"
+      },
+      {
+        "key": "Hidden",
+        "effect": "Edge on attacks; targets unaware"
+      },
+      {
+        "key": "Prone",
+        "effect": "-2 to melee attacks; +2 vs ranged attacks"
+      }
+    ]
+  },
+  "actions": {
+    "turn": {
+      "major": 1,
+      "minor": 1,
+      "free": "any reasonable speech/draw/drop item",
+      "reactions": "once/round if granted by ability",
+      "surprise": "ambushed targets lose first turn"
+    },
+    "catalog": [
+      {
+        "key": "Strike",
+        "type": "major",
+        "cost": "-",
+        "effect": "Resolve attack vs TN; deal weapon damage"
+      },
+      {
+        "key": "Aim",
+        "type": "major",
+        "cost": "-",
+        "effect": "Next attack gains edge"
+      },
+      {
+        "key": "Aid",
+        "type": "minor",
+        "cost": "-",
+        "effect": "Grant edge to ally at close range"
+      },
+      {
+        "key": "Move",
+        "type": "minor",
+        "cost": "-",
+        "effect": "Change distance band or reposition"
+      },
+      {
+        "key": "Draw/Stow",
+        "type": "minor",
+        "cost": "-",
+        "effect": "Equip or store item"
+      },
+      {
+        "key": "Use Item",
+        "type": "major",
+        "cost": "varies",
+        "effect": "Activate consumable or tool"
+      }
+    ]
+  },
+  "combat": {
+    "attack_flow": "Roll d12 + mods vs TN band → degree → apply damage/effects",
+    "defense_model": "TN",
+    "damage_model": "weapon_die",
+    "armor_model": "DR_soak",
+    "zero_hp_rule": "0 HP: unconscious; negative HP: death at -HP value (e.g., 12 HP character dies at -12)",
+    "conditions": [
+      {
+        "key": "Bleeding",
+        "effect": "1 damage/round until treated (Craft check or healing)"
+      },
+      {
+        "key": "Stunned",
+        "effect": "Lose next turn; attacks against you gain edge"
+      },
+      {
+        "key": "Frightened",
+        "effect": "Cannot approach source; -2 to attacks"
+      }
+    ],
+    "morale": {
+      "uses": true,
+      "check": "2d12_low vs Will TN at 50% losses or leader falls"
+    }
+  },
+  "magic": {
+    "attunement": {
+      "slots": 2,
+      "tests": "Attune: SPI check vs 8",
+      "costs": ["1 charge per cast", "1 exhaustion if pushed (reroll or boost effect)"]
+    },
+    "casting": {
+      "timing": "action",
+      "risk_table": [
+        {
+          "roll": "1-2",
+          "effect": "Backlash: suffer 1d3 exhaustion"
+        },
+        {
+          "roll": "3-4",
+          "effect": "Unstable: effect reduced or delayed"
+        },
+        {
+          "roll": "5+",
+          "effect": "Success"
+        }
+      ]
+    },
+    "exhaustion_rules": "Gain from: magic backlash, forced march, near-death. Clear 1/long rest in safe haven.",
+    "relics": [
+      {
+        "key": "Sun-Thread Spindle",
+        "tier": 1,
+        "charges": 3,
+        "recharge": "dawn",
+        "effects": ["mend worn item", "bind wound (restore 1d6 HP)"],
+        "tags": ["utility", "light"]
+      },
+      {
+        "key": "Shadowcloak Mantle",
+        "tier": 2,
+        "charges": 2,
+        "recharge": "dusk",
+        "effects": ["become hidden until you attack", "see in darkness"],
+        "tags": ["stealth", "shadow"]
+      },
+      {
+        "key": "Ember Shard",
+        "tier": 1,
+        "charges": 4,
+        "recharge": "dawn",
+        "effects": ["ignite torch/fire", "2d6 fire damage at near range"],
+        "tags": ["fire", "combat"]
+      }
+    ]
+  },
+  "economy": {
+    "currencies": [
+      {
+        "key": "copper",
+        "ratio_to_silver": 0.1
+      },
+      {
+        "key": "silver",
+        "ratio_to_silver": 1
+      },
+      {
+        "key": "gold",
+        "ratio_to_silver": 10
+      },
+      {
+        "key": "platinum",
+        "ratio_to_silver": 100
+      }
+    ],
+    "trade_goods": [
+      {
+        "key": "Rations (1 day)",
+        "price_silver": 2,
+        "rarity": "common",
+        "tags": ["consumable"]
+      },
+      {
+        "key": "Torch",
+        "price_silver": 1,
+        "rarity": "common",
+        "tags": ["light", "6 turns"]
+      },
+      {
+        "key": "Oil Flask",
+        "price_silver": 5,
+        "rarity": "common",
+        "tags": ["consumable", "2d6 fire"]
+      },
+      {
+        "key": "Rope (50ft)",
+        "price_silver": 10,
+        "rarity": "common",
+        "tags": ["utility"]
+      },
+      {
+        "key": "Healing Salve",
+        "price_silver": 25,
+        "rarity": "uncommon",
+        "tags": ["consumable", "restore 1d6 HP"]
+      },
+      {
+        "key": "Antitoxin",
+        "price_silver": 30,
+        "rarity": "uncommon",
+        "tags": ["consumable", "cure poison"]
+      }
+    ],
+    "services": [
+      {
+        "key": "Inn (1 night)",
+        "price_silver": 5,
+        "notes": "Safe rest and meal"
+      },
+      {
+        "key": "Hireling (1 day)",
+        "price_silver": 10,
+        "notes": "Torchbearer or pack carrier"
+      },
+      {
+        "key": "Minor magical service",
+        "price_silver": 50,
+        "notes": "Identify relic, remove curse"
+      }
+    ],
+    "encumbrance": {
+      "mode": "slots",
+      "slots": 10,
+      "rules": "coins/gems bundle 100:1; armor/weapons vary; backpack 8 + quick 2"
+    }
+  },
+  "equipment": [
+    {
+      "key": "Dagger",
+      "type": "weapon",
+      "price_silver": 5,
+      "weight_slots": 0,
+      "tags": ["1d4", "melee", "thrown"]
+    },
+    {
+      "key": "Shortsword",
+      "type": "weapon",
+      "price_silver": 15,
+      "weight_slots": 1,
+      "tags": ["1d6", "melee"]
+    },
+    {
+      "key": "Longsword",
+      "type": "weapon",
+      "price_silver": 30,
+      "weight_slots": 1,
+      "tags": ["1d8", "melee", "versatile"]
+    },
+    {
+      "key": "Spear",
+      "type": "weapon",
+      "price_silver": 10,
+      "weight_slots": 1,
+      "tags": ["1d8", "melee", "thrown"]
+    },
+    {
+      "key": "Bow",
+      "type": "weapon",
+      "price_silver": 25,
+      "weight_slots": 1,
+      "tags": ["1d8", "ranged", "near"]
+    },
+    {
+      "key": "Crossbow",
+      "type": "weapon",
+      "price_silver": 40,
+      "weight_slots": 1,
+      "tags": ["1d10", "ranged", "near", "reload"]
+    },
+    {
+      "key": "Arrows (20)",
+      "type": "ammo",
+      "price_silver": 5,
+      "weight_slots": 1,
+      "tags": ["consumable"]
+    },
+    {
+      "key": "Leather Armor",
+      "type": "armor",
+      "price_silver": 30,
+      "weight_slots": 2,
+      "tags": ["DR 1", "light"]
+    },
+    {
+      "key": "Chain Armor",
+      "type": "armor",
+      "price_silver": 75,
+      "weight_slots": 3,
+      "tags": ["DR 2", "medium", "noisy"]
+    },
+    {
+      "key": "Plate Armor",
+      "type": "armor",
+      "price_silver": 200,
+      "weight_slots": 4,
+      "tags": ["DR 3", "heavy", "cumbersome"]
+    },
+    {
+      "key": "Shield",
+      "type": "armor",
+      "price_silver": 20,
+      "weight_slots": 1,
+      "tags": ["+1 vs melee"]
+    },
+    {
+      "key": "Bedroll",
+      "type": "gear",
+      "price_silver": 5,
+      "weight_slots": 1,
+      "tags": ["camping"]
+    },
+    {
+      "key": "Lockpicks",
+      "type": "tool",
+      "price_silver": 15,
+      "weight_slots": 0,
+      "tags": ["utility"]
+    },
+    {
+      "key": "Lantern",
+      "type": "gear",
+      "price_silver": 10,
+      "weight_slots": 1,
+      "tags": ["light", "requires oil"]
+    }
+  ],
+  "procedures": {
+    "travel": "Hex travel: 3 near bands/turn; checks for foraging/navigation (WIT). Encounter check per watch.",
+    "exploration": {
+      "turn_structure": "10 min/turn: move 2 rooms OR search 1 room OR rest",
+      "light": "torch lasts 6 turns; darkness: -2 to checks, no ranged attacks",
+      "noise": "combat/running: d12 encounter check (1-2 = encounter)",
+      "doors": "stuck: MGT check vs 8; locked: WIT check vs 11 or use lockpicks",
+      "traps": "spot: Awareness vs 8-11; disarm: WIT check vs TN"
+    },
+    "downtime": "Recover, craft, research relics; spend coin/time. 1 activity per day.",
+    "rest": {
+      "short": "10 min: clear 1 status, catch breath",
+      "long": "8 hrs in safe location: restore HP to full, clear 1 exhaustion"
+    },
+    "hirelings": "Loyalty score (2d6); morale check on peril or mistreatment"
+  },
+  "creatures": [
+    {
+      "key": "Goblin Scout",
+      "hp": 6,
+      "armor": "DR 1",
+      "attack": "+1, 1d6 (shortsword)",
+      "morale": 7,
+      "special": ["Pack tactics: edge if ally adjacent"]
+    },
+    {
+      "key": "Giant Rat",
+      "hp": 4,
+      "armor": "DR 0",
+      "attack": "+0, 1d4 (bite)",
+      "morale": 5,
+      "special": ["Disease: failed save causes 1 exhaustion"]
+    },
+    {
+      "key": "Skeleton Warrior",
+      "hp": 8,
+      "armor": "DR 2",
+      "attack": "+2, 1d8 (rusted blade)",
+      "morale": 12,
+      "special": ["Undead: immune to morale, exhaustion"]
+    },
+    {
+      "key": "Corrupted Knight",
+      "hp": 24,
+      "armor": "DR 3",
+      "attack": "+3, 1d10+2 (greatsword)",
+      "morale": 12,
+      "special": ["Cleave: free attack on kill", "Command: allies gain +1 to attacks"]
+    }
+  ],
+  "dungeon": {
+    "name": "The Sunken Vaults",
+    "description": "Ancient treasury flooded and forgotten. Goblins scavenge above, undead stir below.",
+    "rooms": 12,
+    "factions": [
+      {
+        "name": "Goblin Raiders",
+        "goal": "Loot and flee",
+        "attitude": "Cowardly but cunning"
+      },
+      {
+        "name": "Undead Guards",
+        "goal": "Protect the vault",
+        "attitude": "Relentless and silent"
+      }
+    ]
+  },
+  "generators": {
+    "room_contents": [
+      {
+        "roll": "1-4",
+        "result": "Empty"
+      },
+      {
+        "roll": "5-8",
+        "result": "Monster"
+      },
+      {
+        "roll": "9-10",
+        "result": "Trap"
+      },
+      {
+        "roll": "11",
+        "result": "Treasure"
+      },
+      {
+        "roll": "12",
+        "result": "Special (NPC/altar/puzzle)"
+      }
+    ],
+    "monster_type": [
+      {
+        "roll": "1-6",
+        "result": "Goblin Scout (1d3)"
+      },
+      {
+        "roll": "7-9",
+        "result": "Giant Rat (1d6)"
+      },
+      {
+        "roll": "10-11",
+        "result": "Skeleton Warrior (1d2)"
+      },
+      {
+        "roll": "12",
+        "result": "Corrupted Knight (boss)"
+      }
+    ],
+    "treasure": [
+      {
+        "roll": "1-6",
+        "result": "1d6×10 silver"
+      },
+      {
+        "roll": "7-9",
+        "result": "Gear (weapon/armor)"
+      },
+      {
+        "roll": "10-11",
+        "result": "Trade good (gems/art, 2d6×10s value)"
+      },
+      {
+        "roll": "12",
+        "result": "Relic (tier 1)"
+      }
+    ],
+    "traps": [
+      {
+        "roll": "1-4",
+        "result": "Poison dart (1d6 damage + save vs exhaustion)"
+      },
+      {
+        "roll": "5-8",
+        "result": "Pit trap (1d8 damage, prone)"
+      },
+      {
+        "roll": "9-11",
+        "result": "Alarm (triggers encounter check)"
+      },
+      {
+        "roll": "12",
+        "result": "Curse (random exhaustion or status)"
+      }
+    ],
+    "encounters": [
+      {
+        "roll": "1 on d12/turn",
+        "result": "Wandering monster or patrol"
+      }
+    ],
+    "reactions": [
+      {
+        "roll": "1-3",
+        "result": "Hostile - attacks immediately"
+      },
+      {
+        "roll": "4-6",
+        "result": "Wary - defensive, may flee"
+      },
+      {
+        "roll": "7-9",
+        "result": "Neutral - indifferent unless provoked"
+      },
+      {
+        "roll": "10-12",
+        "result": "Open - willing to talk or trade"
+      }
+    ],
+    "oracles": [
+      {
+        "key": "Yes/No",
+        "table": [
+          {
+            "roll": "1-4",
+            "result": "No"
+          },
+          {
+            "roll": "5-8",
+            "result": "Maybe/Partial"
+          },
+          {
+            "roll": "9-12",
+            "result": "Yes"
+          }
+        ]
+      },
+      {
+        "key": "Room_Feature",
+        "table": [
+          {
+            "roll": "1-3",
+            "result": "Damp and moldy"
+          },
+          {
+            "roll": "4-6",
+            "result": "Cracked walls, rubble"
+          },
+          {
+            "roll": "7-9",
+            "result": "Ancient murals or text"
+          },
+          {
+            "roll": "10-12",
+            "result": "Strange statue or altar"
+          }
+        ]
+      }
+    ]
+  }
+}

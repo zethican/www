@@ -1,0 +1,693 @@
+:root {
+    --primary: #16213e;
+    --secondary: #0f3460;
+    --accent: #e94560;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --light: #ecf0f1;
+    --dark: #1a1a2e;
+    --text: #ecf0f1;
+    --text-muted: #95a5a6;
+    --border: #34495e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+#app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.app-header {
+    background: var(--secondary);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.tab {
+    padding: 12px 24px;
+    background: var(--secondary);
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+.tab.active {
+    background: var(--accent);
+    box-shadow: 0 4px 8px rgba(233, 69, 96, 0.4);
+}
+
+/* Views */
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+/* Cards */
+.card {
+    background: rgba(15, 52, 96, 0.8);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    color: var(--accent);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.card h3 {
+    color: var(--light);
+    margin-bottom: 10px;
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--light);
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.2);
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-install {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #d63851;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(233, 69, 96, 0.4);
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+}
+
+.btn-install {
+    background: var(--success);
+    color: white;
+}
+
+.btn-large {
+    font-size: 1.3rem;
+    padding: 20px 40px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Grids */
+.attributes-grid,
+.skills-grid,
+.stats-grid,
+.attrs-grid,
+.inventory-grid,
+.relics-grid,
+.quick-roll-grid {
+    display: grid;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.attributes-grid,
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.quick-roll-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+/* Attribute/Stat Boxes */
+.attribute-box,
+.stat-box {
+    background: var(--dark);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.attribute-box label,
+.stat-box label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.attribute-box input,
+.stat-box input {
+    width: 80px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--success);
+}
+
+.hp-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.hp-display input {
+    width: 60px;
+}
+
+.stat-input {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+/* Skills */
+.skill-checkboxes {
+    display: grid;
+    gap: 10px;
+}
+
+.skill-checkbox-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: var(--dark);
+    border-radius: 5px;
+    border: 1px solid var(--border);
+}
+
+.skill-checkbox-item label {
+    cursor: pointer;
+    flex: 1;
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--dark);
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+}
+
+.skill-name {
+    font-weight: 600;
+    color: var(--light);
+}
+
+.skill-bonus {
+    color: var(--success);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Inventory */
+.inventory-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.inventory-controls input {
+    flex: 1;
+}
+
+.inventory-controls button {
+    flex-shrink: 0;
+}
+
+.inventory-grid {
+    list-style: none;
+}
+
+.inventory-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--dark);
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+}
+
+.inventory-item-name {
+    font-weight: 500;
+}
+
+.inventory-item-slots {
+    color: var(--text-muted);
+    margin: 0 15px;
+}
+
+.inventory-item button {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.inventory-item button:hover {
+    background: #c0392b;
+}
+
+/* Relics */
+.relics-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.relics-controls select {
+    flex: 1;
+}
+
+.relic-card {
+    background: var(--dark);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    margin-bottom: 10px;
+}
+
+.relic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.relic-name {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.relic-charges {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.relic-charges button {
+    padding: 5px 12px;
+    background: var(--secondary);
+    border: none;
+    border-radius: 5px;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.relic-charges button:hover {
+    background: var(--accent);
+}
+
+.charge-display {
+    font-weight: bold;
+    color: var(--warning);
+}
+
+.relic-effects {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Dungeon */
+.dungeon-description {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.room-description {
+    background: var(--dark);
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.room-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dungeon-log-list {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.dungeon-log-list li {
+    padding: 10px;
+    background: var(--dark);
+    border-radius: 5px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent);
+}
+
+.log-turn {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+}
+
+/* Encounter */
+.encounter-enemy {
+    background: var(--dark);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid var(--danger);
+    margin-bottom: 10px;
+}
+
+.enemy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.enemy-name {
+    font-weight: bold;
+    color: var(--danger);
+    font-size: 1.1rem;
+}
+
+.enemy-hp {
+    font-weight: bold;
+    color: var(--warning);
+}
+
+.enemy-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Dice Roller */
+.roll-config {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.roll-result {
+    background: var(--dark);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 20px 0;
+    border: 3px solid var(--accent);
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.roll-display {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.roll-total {
+    font-size: 2rem;
+    color: var(--success);
+    margin-bottom: 10px;
+}
+
+.roll-degree {
+    font-size: 1.3rem;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.degree-fail {
+    background: var(--danger);
+    color: white;
+}
+
+.degree-mixed {
+    background: var(--warning);
+    color: white;
+}
+
+.degree-success {
+    background: var(--success);
+    color: white;
+}
+
+.degree-strong {
+    background: linear-gradient(135deg, var(--accent), var(--success));
+    color: white;
+}
+
+.roll-history {
+    margin-top: 20px;
+}
+
+.roll-history-list {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.roll-history-item {
+    background: var(--dark);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Reference */
+.reference-section {
+    margin-bottom: 20px;
+}
+
+.reference-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.reference-section li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.reference-section li:last-child {
+    border-bottom: none;
+}
+
+.equipment-item,
+.relic-ref-item,
+.creature-item {
+    background: var(--dark);
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+}
+
+.item-name {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.item-details {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.item-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.tag {
+    background: var(--secondary);
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .tabs {
+        gap: 5px;
+    }
+    
+    .tab {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .roll-config {
+        grid-template-columns: 1fr;
+    }
+    
+    .inventory-controls {
+        flex-direction: column;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d63851;
+}

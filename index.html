@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#191919">
+    <title>ZethNote</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <main class="app-container">
+        <aside id="outline-panel" class="panel">
+            <header class="panel-header">
+                <h2>Project</h2>
+                <div class="header-actions">
+                    <button id="new-note-btn" class="add-btn" title="New Note">📝</button>
+                    <button id="new-folder-btn" class="add-btn" title="New Folder">📁</button>
+                </div>
+            </header>
+            <div class="outline-controls">
+                 <input type="search" id="note-search" placeholder="Search project...">
+            </div>
+            <div id="outline-list-container" class="panel-content">
+                </div>
+        </aside>
+
+        <section id="editor-panel" class="panel">
+            <div class="view-controller">
+                <div id="view-switcher" class="view-switcher">
+                    <button class="view-btn active" data-view="document">Document</button>
+                    <button class="view-btn" data-view="board">Board</button>
+                    <button class="view-btn" data-view="calendar">Calendar</button>
+                </div>
+            </div>
+
+            <div id="document-view" class="view-container">
+                <div id="editor-view" class="hidden">
+                    <div class="editor-header">
+                        <input type="text" id="note-title-input" placeholder="Untitled Note">
+                    </div>
+                    <div id="editor-blocks-container" class="panel-content editor-wrapper"></div>
+                </div>
+                <div id="welcome-view" class="welcome-container">
+                    <h1>ZethNote</h1>
+                    <p>Select a note or create a new one.</p>
+                </div>
+            </div>
+
+            <div id="board-view" class="view-container hidden"></div>
+            <div id="calendar-view" class="view-container hidden"></div>
+        </section>
+    </main>
+
+    <div id="command-palette-overlay" class="hidden">
+        <div id="command-palette">
+            <input type="text" id="command-input" placeholder="Type a command or search...">
+            <ul id="command-list"></ul>
+        </div>
+    </div>
+
+    <div id="backlinks-drawer" class="hidden">
+        <div class="backlinks-header">
+            <h3>Linked Mentions</h3>
+            <button id="close-backlinks-btn">&times;</button>
+        </div>
+        <div id="backlinks-list" class="panel-content"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

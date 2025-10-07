@@ -1,0 +1,42 @@
+{
+  "name": "Zeth d12 RPG - Complete Tabletop System",
+  "short_name": "Zeth d12",
+  "description": "Complete d12-based tabletop RPG system with character creation, dungeon crawler, and dice tools",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment", "utilities"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Character Sheet",
+      "short_name": "Character",
+      "description": "View your character sheet",
+      "url": "/?view=character",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Roll Dice",
+      "short_name": "Dice",
+      "description": "Roll dice and check results",
+      "url": "/?view=dice",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
